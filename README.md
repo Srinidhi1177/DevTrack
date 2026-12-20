@@ -1,44 +1,41 @@
 # DevTrack | Issue Management System
 
-A full-stack issue tracking application built to create, manage, monitor and resolve software development issues.
+A full-stack issue tracking application designed to create, manage, monitor and resolve software development issues.
 
 ## Overview
 
-DevTrack is a lightweight issue management platform that allows users to create issues, assign priorities, track progress and manage resolution status through a simple dashboard.
+DevTrack is a lightweight issue management platform that provides a centralised workspace for tracking software development tasks. Users can create issues, assign priorities, monitor progress and manage resolution status through an interactive dashboard.
 
 ## Features
 
-- Create and manage issues.
-- View all recorded issues.
-- Assign Low, Medium and High priorities.
-- Track Open, In Progress and Resolved statuses.
-- Search issues by title.
-- Filter issues by status.
-- Update issue status.
-- Delete issues.
-- Dashboard statistics that update based on issue data.
+- **Issue Creation:** Create issues with titles, descriptions and priority levels.
+- **Issue Management:** View and delete existing issues.
+- **Priority Management:** Categorise issues as Low, Medium or High.
+- **Status Tracking:** Manage Open, In Progress and Resolved statuses.
+- **Search:** Find issues by title.
+- **Filtering:** Filter issues based on their current status.
+- **Dashboard Analytics:** View total issues and status-wise counts.
+- **Persistent Storage:** Store issue information in MongoDB Atlas.
 
 ## Technology Stack
 
-**Frontend**
-- React
-- Vite
-- JavaScript
-- CSS
+| Layer | Technologies |
+|---|---|
+| Frontend | React, Vite, JavaScript, CSS |
+| Backend | Node.js, Express.js |
+| Database | MongoDB Atlas, Mongoose |
+| API | REST API |
+| Development Tools | VS Code, Git, GitHub, Code0 |
 
-**Backend**
-- Node.js
-- Express.js
-- REST API
+## Application Architecture
 
-**Database**
-- MongoDB Atlas
-- Mongoose
+The application follows a client-server architecture.
 
-**Development Tools**
-- Visual Studio Code
-- Git and GitHub
-- GitHub Copilot CLI
+1. React provides the user interface.
+2. The frontend sends HTTP requests to the Express backend.
+3. Express routes process requests and interact with MongoDB through Mongoose.
+4. MongoDB stores issue information.
+5. The backend returns responses to the frontend, which updates the dashboard.
 
 ## Project Structure
 
@@ -63,6 +60,8 @@ DevTrack/
 │   └── package.json
 │
 ├── screenshots/
+├── documentation/
+│   └── AI_DEVELOPMENT_LOG.md
 └── README.md
 ```
 
@@ -71,9 +70,35 @@ DevTrack/
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/api/issues` | Retrieve all issues |
-| POST | `/api/issues` | Create an issue |
+| POST | `/api/issues` | Create a new issue |
 | PATCH | `/api/issues/:id` | Update issue status |
 | DELETE | `/api/issues/:id` | Delete an issue |
+
+## Application Screenshots
+
+### 1. Dashboard
+
+![DevTrack Dashboard](screenshots/dashboard.png)
+
+### 2. Issue Creation
+
+![Created Issue](screenshots/created-issue.png)
+
+### 3. Issue Search
+
+![Issue Search](screenshots/issue-search-option.png)
+
+### 4. Issue Filtering
+
+![Issue Filter](screenshots/issue-filter.png)
+
+### 5. Issue Status Change
+
+![Issue Status Change](screenshots/issue-status-change.png)
+
+### 6. Resolved Status
+
+![Resolved Status](screenshots/resolved-status.png)
 
 ## Installation and Setup
 
@@ -90,7 +115,7 @@ git clone https://github.com/Srinidhi1177/DevTrack.git
 cd DevTrack
 ```
 
-### 2. Configure the backend
+### 2. Install backend dependencies
 
 ```bash
 cd server
@@ -104,19 +129,15 @@ PORT=5000
 MONGO_URI=YOUR_MONGODB_ATLAS_CONNECTION_STRING
 ```
 
-Replace the placeholder with your MongoDB Atlas connection string.
-
 ### 3. Start the backend
 
 ```bash
 npm run dev
 ```
 
-The backend runs at:
+Backend URL: `http://localhost:5000`
 
-`http://localhost:5000`
-
-### 4. Start the frontend
+### 4. Install and start the frontend
 
 Open another terminal:
 
@@ -126,62 +147,36 @@ npm install
 npm run dev
 ```
 
-Open the local URL displayed by Vite, usually:
-
-`http://localhost:5173`
-
-## Application Screenshots
-
-### Dashboard
-
-![DevTrack Dashboard](screenshots/dashboard.png)
-
-### Issue Creation
-
-![Issue Creation](screenshots/created-issue.png)
-
-### Issue Search
-
-![Issue Search](screenshots/issue-search-option.png)
-
-### Issue Filtering
-
-![Issue Filter](screenshots/issue-filter.png)
-
-### Issue Status Update
-
-![Issue Status Change](screenshots/issue-status-change.png)
-
-### Resolved Issue
-
-![Resolved Status](screenshots/resolved-status.png)
+Open the local URL provided by Vite, usually `http://localhost:5173`.
 
 ## AI-Assisted Development
 
-GitHub Copilot CLI was used to review the project structure and understand the backend implementation.
+Code0 was used during development to assist with code understanding, implementation review and targeted improvements.
 
-The review covered:
-- Backend file organisation.
-- Express server configuration.
-- MongoDB connection through Mongoose.
-- Issue schema and API route implementation.
-- Potential validation and error-handling improvements.
+AI-assisted activities included:
+- Backend architecture and API review.
+- Targeted backend status-validation improvement.
+- React frontend architecture and accessibility review.
 
-AI-generated explanations and suggestions were reviewed to improve understanding of the implementation.
+AI suggestions were reviewed against the implementation, with development decisions and verification handled during the project.
+
+Detailed prompts, findings and evidence are available in [`documentation/AI_DEVELOPMENT_LOG.md`](documentation/AI_DEVELOPMENT_LOG.md).
 
 ## Learning Outcomes
 
-Through DevTrack, I practised:
+Through DevTrack, I gained practical experience in:
 
-- Building REST APIs using Express.
-- Connecting a React frontend to a backend.
-- Managing MongoDB data using Mongoose.
+- Developing REST APIs using Express.js.
+- Integrating a React frontend with a Node.js backend.
+- Designing MongoDB schemas using Mongoose.
 - Implementing CRUD operations.
-- Managing React state using useState and useEffect.
-- Implementing search and filtering functionality.
+- Managing application state with React hooks.
+- Building search and filtering functionality.
 - Using Git and GitHub for version control.
-- Using AI-assisted development tools to review and understand code.
+- Applying AI-assisted development tools while reviewing implementation decisions.
 
 ## Author
 
 Developed as a software development internship assessment project.
+
+GitHub: [Srinidhi1177](https://github.com/Srinidhi1177)
