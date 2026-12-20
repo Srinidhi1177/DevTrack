@@ -8,11 +8,22 @@ const API_URL =
 
 // Safely read API responses
 const readResponse = async (response) => {
-  const data = await response.json().catch(() => ({}));
+  const data = await response.json().catch(() => null);
 
   if (!response.ok) {
     throw new Error(
-      data.message || `Request failed (${response.status})`
+      data?.message || `Request failed (${response.status})`
+    );
+  }
+
+  return data;
+};
+
+// Ensure issue data is always an array
+const validateIssues = (data) => {
+  if (!Array.isArray(data)) {
+    throw new Error(
+      "Invalid response from server. Expected a list of issues."
     );
   }
 
@@ -34,19 +45,26 @@ function App() {
   const [description, setDescription] = useState("");
   const [priority, setPriority] = useState("Medium");
 
-  // Request loading states
+  // Request states
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [updatingIds, setUpdatingIds] = useState([]);
   const [deletingIds, setDeletingIds] = useState([]);
 
-  // Initial data fetching
+  // Fetch issues from backend
+  const fetchIssues = async () => {
+    const response = await fetch(API_URL);
+    const data = await readResponse(response);
+
+    return validateIssues(data);
+  };
+
+  // Initial loading
   useEffect(() => {
     let ignore = false;
 
     const loadIssues = async () => {
       try {
-        const response = await fetch(API_URL);
-        const data = await readResponse(response);
+        const data = await fetchIssues();
 
         if (!ignore) {
           setIssues(data);
@@ -54,7 +72,7 @@ function App() {
         }
       } catch (err) {
         if (!ignore) {
-          setError(err.message || "Could not load issues");
+          setError(err.message || "Could not load issues.");
         }
       } finally {
         if (!ignore) {
@@ -97,17 +115,17 @@ function App() {
         }),
       });
 
-      const newIssue = await readResponse(response);
+      await readResponse(response);
 
-      // Add the new issue to the existing list
-      setIssues((previousIssues) => [
-        newIssue,
-        ...previousIssues,
-      ]);
+      // Reload the actual saved issue list
+      const updatedIssues = await fetchIssues();
+
+      setIssues(updatedIssues);
 
       setTitle("");
       setDescription("");
       setPriority("Medium");
+
     } catch (err) {
       setError(err.message || "Failed to create issue.");
     } finally {
@@ -117,7 +135,12 @@ function App() {
 
   // Update issue status
   const updateStatus = async (id, status) => {
-    if (updatingIds.includes(id)) return;
+    if (
+      updatingIds.includes(id) ||
+      deletingIds.includes(id)
+    ) {
+      return;
+    }
 
     try {
       setUpdatingIds((previous) => [...previous, id]);
@@ -131,14 +154,17 @@ function App() {
         body: JSON.stringify({ status }),
       });
 
-      const updatedIssue = await readResponse(response);
+      await readResponse(response);
 
-      // Update only the modified issue
+      // Update only the changed issue locally
       setIssues((previousIssues) =>
         previousIssues.map((issue) =>
-          issue._id === id ? updatedIssue : issue
+          issue._id === id
+            ? { ...issue, status }
+            : issue
         )
       );
+
     } catch (err) {
       setError(err.message || "Failed to update issue status.");
     } finally {
@@ -150,7 +176,12 @@ function App() {
 
   // Delete an issue
   const deleteIssue = async (id) => {
-    if (deletingIds.includes(id)) return;
+    if (
+      deletingIds.includes(id) ||
+      updatingIds.includes(id)
+    ) {
+      return;
+    }
 
     const confirmed = window.confirm(
       "Are you sure you want to delete this issue?"
@@ -168,10 +199,13 @@ function App() {
 
       await readResponse(response);
 
-      // Remove deleted issue from the dashboard
+      // Remove deleted issue locally
       setIssues((previousIssues) =>
-        previousIssues.filter((issue) => issue._id !== id)
+        previousIssues.filter(
+          (issue) => issue._id !== id
+        )
       );
+
     } catch (err) {
       setError(err.message || "Failed to delete issue.");
     } finally {
@@ -181,8 +215,11 @@ function App() {
     }
   };
 
+  // Defensive array check
+  const safeIssues = Array.isArray(issues) ? issues : [];
+
   // Search and filter
-  const filteredIssues = issues.filter((issue) => {
+  const filteredIssues = safeIssues.filter((issue) => {
     const matchesSearch = (issue.title || "")
       .toLowerCase()
       .includes(search.toLowerCase());
@@ -195,17 +232,17 @@ function App() {
   });
 
   // Dashboard statistics
-  const total = issues.length;
+  const total = safeIssues.length;
 
-  const open = issues.filter(
+  const open = safeIssues.filter(
     (issue) => issue.status === "Open"
   ).length;
 
-  const progress = issues.filter(
+  const progress = safeIssues.filter(
     (issue) => issue.status === "In Progress"
   ).length;
 
-  const resolved = issues.filter(
+  const resolved = safeIssues.filter(
     (issue) => issue.status === "Resolved"
   ).length;
 
@@ -257,7 +294,7 @@ function App() {
           </div>
         </header>
 
-        {/* Statistics */}
+        {/* Dashboard statistics */}
         <section className="stats">
 
           <div className="stat-card">
@@ -286,7 +323,7 @@ function App() {
 
         </section>
 
-        {/* Main dashboard grid */}
+        {/* Main dashboard */}
         <section className="content-grid">
 
           {/* Create issue */}
@@ -415,19 +452,18 @@ function App() {
 
             </div>
 
-            {/* Loading message */}
+            {/* Loading */}
             {loading && (
               <p role="status" aria-live="polite">
                 Loading issues...
               </p>
             )}
 
-            {/* Error message */}
+            {/* Error */}
             {error && (
               <p
                 className="error-message"
                 role="alert"
-                aria-live="assertive"
               >
                 {error}
               </p>
@@ -440,7 +476,7 @@ function App() {
 
                   <div>✦</div>
 
-                  {issues.length === 0 ? (
+                  {safeIssues.length === 0 ? (
                     <>
                       <h3>No issues yet</h3>
                       <p>
@@ -490,9 +526,11 @@ function App() {
                         </span>
 
                         <span className="issue-date">
-                          {new Date(
-                            issue.createdAt
-                          ).toLocaleDateString()}
+                          {issue.createdAt
+                            ? new Date(
+                                issue.createdAt
+                              ).toLocaleDateString()
+                            : "Date unavailable"}
                         </span>
 
                       </div>
@@ -523,9 +561,11 @@ function App() {
                         }
                       >
                         <option value="Open">Open</option>
+
                         <option value="In Progress">
                           In Progress
                         </option>
+
                         <option value="Resolved">
                           Resolved
                         </option>
