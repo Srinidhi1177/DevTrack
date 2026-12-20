@@ -2,9 +2,17 @@
 
 A full-stack issue tracking application designed to create, manage, monitor and resolve software development issues.
 
+<p align="center">
+  <a href="https://devtrack-frontend-wg6t.onrender.com/">
+    <strong>🚀 View Live Application</strong>
+  </a>
+</p>
+
 ## Overview
 
 DevTrack is a lightweight issue management platform that provides a centralised workspace for tracking software development tasks. Users can create issues, assign priorities, monitor progress and manage resolution status through an interactive dashboard.
+
+**Live Demo:** https://devtrack-frontend-wg6t.onrender.com/
 
 ## Features
 
@@ -26,6 +34,7 @@ DevTrack is a lightweight issue management platform that provides a centralised 
 | Database | MongoDB Atlas, Mongoose |
 | API | REST API |
 | Development Tools | VS Code, Git, GitHub, Code0 |
+| Deployment | Render |
 
 ## Application Architecture
 
@@ -100,6 +109,20 @@ DevTrack/
 
 ![Resolved Status](screenshots/resolved-status.png)
 
+## Deployment
+
+DevTrack is deployed using Render.
+
+| Component | Deployment |
+|---|---|
+| React Frontend | Render Static Site |
+| Express Backend | Render Web Service |
+| Database | MongoDB Atlas |
+
+**Live Application:** [Open DevTrack](https://devtrack-frontend-wg6t.onrender.com/)
+
+The frontend communicates with the deployed Express API using an environment-configured API URL.
+
 ## Installation and Setup
 
 ### Prerequisites
@@ -127,6 +150,7 @@ Create a `.env` file inside the server folder:
 ```env
 PORT=5000
 MONGO_URI=YOUR_MONGODB_ATLAS_CONNECTION_STRING
+CLIENT_URL=http://localhost:5173
 ```
 
 ### 3. Start the backend
@@ -144,6 +168,17 @@ Open another terminal:
 ```bash
 cd client
 npm install
+```
+
+Create `client/.env`:
+
+```env
+VITE_API_URL=http://localhost:5000/api/issues
+```
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
 
@@ -151,16 +186,18 @@ Open the local URL provided by Vite, usually `http://localhost:5173`.
 
 ## AI-Assisted Development
 
-Code0 was used during development to assist with code understanding, implementation review and targeted improvements.
+Code0 was used during development to support code understanding, implementation review and targeted improvements.
 
 AI-assisted activities included:
+
 - Backend architecture and API review.
 - Targeted backend status-validation improvement.
 - React frontend architecture and accessibility review.
+- Review of frontend implementation and potential improvements.
 
-AI suggestions were reviewed against the implementation, with development decisions and verification handled during the project.
+AI-generated suggestions were reviewed against the implementation, with development decisions and verification handled during the project.
 
-Detailed prompts, findings and evidence are available in [`documentation/AI_DEVELOPMENT_LOG.md`](documentation/AI_DEVELOPMENT_LOG.md).
+Detailed prompts, findings and visual evidence are available in [`documentation/AI_DEVELOPMENT_LOG.md`](documentation/AI_DEVELOPMENT_LOG.md).
 
 ## Learning Outcomes
 
@@ -172,6 +209,7 @@ Through DevTrack, I gained practical experience in:
 - Implementing CRUD operations.
 - Managing application state with React hooks.
 - Building search and filtering functionality.
+- Deploying a full-stack application.
 - Using Git and GitHub for version control.
 - Applying AI-assisted development tools while reviewing implementation decisions.
 

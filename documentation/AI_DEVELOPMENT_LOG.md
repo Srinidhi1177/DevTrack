@@ -2,8 +2,6 @@
 
 This document records the use of Code0 during the development of DevTrack, including the prompts used, AI-generated findings, independent review and development outcomes.
 
----
-
 ## Activity 1: Backend Architecture Review
 
 **Tool:** Code0  
@@ -40,7 +38,9 @@ Reviewed the findings against the existing backend implementation and used the e
 
 Developed a clearer understanding of the backend architecture and identified areas for improvement.
 
-**Evidence:** `../screenshots/code0-backend-review.png`
+### Evidence
+
+![Code0 Backend Architecture Review](../screenshots/code0-backend-review.png)
 
 ---
 
@@ -78,7 +78,9 @@ The proposed change was reviewed in the route file. The expected verification ca
 
 Focused on improving API input validation without changing unrelated backend functionality.
 
-**Evidence:** `../screenshots/code0-patch-validation.png`
+### Evidence
+
+![Code0 Backend Status Validation](../screenshots/code0-patch-validation.png)
 
 ---
 
@@ -127,13 +129,51 @@ Compared the findings with the existing React implementation. The review was per
 
 Improved understanding of React state management, frontend-backend communication, accessibility and potential improvements to the application.
 
-**Evidence:** `../screenshots/code0-frontend-review.png`
+### Evidence
+
+![Code0 Frontend Architecture Review](../screenshots/code0-frontend-review.png)
+
+---
+
+## Activity 4: Frontend Reliability and Error Handling Improvements
+
+**Tool:** Code0 and ChatGPT  
+**File scope:** `client/src/App.jsx`  
+**Purpose:** Improve frontend request handling, state updates and error handling.
+
+### Development focus
+
+Worked on improving:
+
+- API response validation.
+- Prevention of duplicate issue submissions.
+- Loading indicators during issue creation, status updates and deletion.
+- Frontend state updates after successful API operations.
+- Error messages for failed API requests.
+- Empty-state handling when there are no issues or no matching search results.
+
+### Independent review and verification
+
+Reviewed the updated React implementation and tested the application using the deployed backend.
+
+The deployment testing also helped identify and investigate an unexpected API response-format issue in the frontend.
+
+### Outcome
+
+Improved the reliability of frontend data handling and gained practical experience in debugging a deployed React application.
+
+### Evidence
+
+![Code0 Frontend Review](../screenshots/code0-frontend-review.png)
 
 ---
 
 ## Summary
 
-The three activities covered backend understanding, targeted API validation and frontend review.
+The development activities covered backend understanding, targeted API validation, frontend architecture review and frontend reliability improvements.
 
-Code0 was used as a development assistant rather than as a replacement for understanding the implementation. Its findings and suggestions were reviewed against the project code.
+Code0 was used as a development assistant rather than as a replacement for understanding the implementation. Its findings and suggestions were reviewed against the project code, and the application was tested during development and deployment.
 
+**Project:** DevTrack  
+**Repository:** https://github.com/Srinidhi1177/DevTrack  
+**Live Application:** https://devtrack-frontend-wg6t.onrender.com/
